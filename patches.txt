@@ -3,3 +3,4 @@
 # A patch whose pull request is merged and released is skipped by itself;
 # remove its line then.
 feat/starred-max-size 638
+fix/settings-autofill

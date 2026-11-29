@@ -9,6 +9,7 @@ checked out on the server.
 | Patch branch | Upstream PR | What it does |
 | --- | --- | --- |
 | `feat/starred-max-size` | [#638](https://github.com/RayLabsHQ/gitea-mirror/pull/638) | Size limit for starred repositories (`STARRED_MAX_SIZE_MB`) |
+| `fix/settings-autofill` | none yet | Keeps password managers from filling the login into the token and username fields |
 
 ## How it stays in sync
 
