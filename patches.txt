@@ -1,0 +1,5 @@
+# Branches of eliasfloreteng/gitea-mirror applied on top of the latest
+# upstream release, one per line: <branch> [upstream pull request number].
+# A patch whose pull request is merged and released is skipped by itself;
+# remove its line then.
+feat/starred-max-size 638

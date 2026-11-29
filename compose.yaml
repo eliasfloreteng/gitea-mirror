@@ -1,0 +1,59 @@
+# gitea-mirror with the patches in patches.txt (see README.md).
+# The image tag is pinned by .github/workflows/build-image.yml; pushing that
+# change redeploys the stack. Everything else is configured in the web UI.
+
+services:
+  gitea-mirror:
+    mem_limit: 768m
+    image: ghcr.io/eliasfloreteng/gitea-mirror:v3.61.4-p.75656cb
+    restart: unless-stopped
+    expose:
+      - 4321
+    user: ${PUID:-1001}:${PGID:-1001}
+    volumes:
+      - ./data:/app/data
+    environment:
+      # === ABSOLUTELY REQUIRED ===
+      # This MUST be set and CANNOT be changed via UI
+      - BETTER_AUTH_SECRET=${BETTER_AUTH_SECRET} # Min 32 chars, required for sessions
+      - BETTER_AUTH_URL=${BETTER_AUTH_URL:-http://localhost:4321}
+      - BETTER_AUTH_TRUSTED_ORIGINS=${BETTER_AUTH_TRUSTED_ORIGINS:-http://localhost:4321}
+      # Encrypts stored Gitea/GitHub tokens. Must match data/.encryption_secret --
+      # if unset the app silently falls back to BETTER_AUTH_SECRET, derives the
+      # wrong key, and sends the undecrypted ciphertext as the token (HTTP 401).
+      - ENCRYPTION_SECRET=${ENCRYPTION_SECRET}
+      # === CORE SETTINGS ===
+      # These are technically required but have working defaults
+      - NODE_ENV=production
+      - DATABASE_URL=file:data/gitea-mirror.db
+      - HOST=0.0.0.0
+      - PORT=4321
+      - PUBLIC_BETTER_AUTH_URL=${PUBLIC_BETTER_AUTH_URL:-http://localhost:4321}
+      # Optional concurrency controls (defaults match in-app defaults)
+      # If you want perfect ordering of issues and PRs, set these at 1
+      - MIRROR_ISSUE_CONCURRENCY=${MIRROR_ISSUE_CONCURRENCY:-3}
+      - MIRROR_PULL_REQUEST_CONCURRENCY=${MIRROR_PULL_REQUEST_CONCURRENCY:-5}
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - --no-verbose
+        - --tries=3
+        - --spider
+        - http://localhost:4321/api/health
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 15s
+    networks:
+      - proxy
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.gitea-mirror.rule: Host(`gitea-mirror.eliasf.se`)
+      traefik.http.routers.gitea-mirror.entrypoints: websecure
+      traefik.http.routers.gitea-mirror.middlewares: tailnet-only@file
+      traefik.http.services.gitea-mirror.loadbalancer.server.port: "4321"
+
+networks:
+  proxy:
+    external: true
