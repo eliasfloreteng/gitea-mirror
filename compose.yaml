@@ -5,7 +5,7 @@
 services:
   gitea-mirror:
     mem_limit: 768m
-    image: ghcr.io/eliasfloreteng/gitea-mirror:v3.61.4-p.75656cb
+    image: ghcr.io/eliasfloreteng/gitea-mirror:v3.61.4-p.9daaeab
     restart: unless-stopped
     expose:
       - 4321
