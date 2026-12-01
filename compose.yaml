@@ -1,11 +1,10 @@
-# gitea-mirror with the patches in patches.txt (see README.md).
-# The image tag is pinned by .github/workflows/build-image.yml; pushing that
-# change redeploys the stack. Everything else is configured in the web UI.
+# Upstream gitea-mirror (RayLabsHQ). Pushing a change to this branch redeploys
+# the stack. Everything else is configured in the web UI.
 
 services:
   gitea-mirror:
     mem_limit: 768m
-    image: ghcr.io/eliasfloreteng/gitea-mirror:v3.62.1-p.6b75515
+    image: ghcr.io/raylabshq/gitea-mirror:v3.62.1
     restart: unless-stopped
     expose:
       - 4321
