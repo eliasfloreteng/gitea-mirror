@@ -18,7 +18,7 @@ patch list are in the git history if a patch is ever needed again.
 | Branch | Upstream PR | Status |
 | --- | --- | --- |
 | `feat/starred-max-size` | [#638](https://github.com/RayLabsHQ/gitea-mirror/pull/638) | Merged, in v3.62.0 |
-| `fix/settings-autofill` | [#645](https://github.com/RayLabsHQ/gitea-mirror/pull/645) | Open; not running until released |
+| `fix/settings-autofill` | [#645](https://github.com/RayLabsHQ/gitea-mirror/pull/645) | Merged, in v3.62.2 |
 
 ## Server
 
