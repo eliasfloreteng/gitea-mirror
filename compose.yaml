@@ -4,7 +4,7 @@
 services:
   gitea-mirror:
     mem_limit: 768m
-    image: ghcr.io/raylabshq/gitea-mirror:v3.99.4
+    image: ghcr.io/raylabshq/gitea-mirror:v3.102.0
     restart: unless-stopped
     expose:
       - 4321
